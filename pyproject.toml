@@ -7,7 +7,9 @@ authors = [
     { name = "K-Tiki", email = "k.taiki0228@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pytest>=8.4.2",
+]
 
 [build-system]
 requires = ["hatchling"]
