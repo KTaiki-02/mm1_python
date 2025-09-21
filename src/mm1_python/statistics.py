@@ -1,10 +1,15 @@
+from queue import Queue
+
+import numpy as np
+
 from mm1_python.customer import Customer
 from mm1_python.server import Server
-from queue import Queue
 
 
 class Statistics:
-    def __init__(self, customers: list[Customer], server: Server, queue: Queue, total_time: float):
+    def __init__(
+        self, customers: list[Customer], server: Server, queue: Queue, total_time: float
+    ):
         self.customers = customers
         self.server = server
         self.queue = queue
@@ -17,13 +22,24 @@ class Statistics:
         return sum(c.service_time() or 0 for c in self.customers) / len(self.customers)
 
     def average_total_time(self) -> float:
-        return sum(c.total_time_in_system() or 0 for c in self.customers) / len(self.customers)
+        return sum(c.total_time_in_system() or 0 for c in self.customers) / len(
+            self.customers
+        )
 
     def utilization(self) -> float:
         return self.server.utilization(self.total_time)
 
     def average_queue_length(self) -> float:
         return self.queue.average_length(self.total_time)
+
+    def wait_time_cv(self) -> float:
+        waits = [c.wait_time() or 0 for c in self.customers]
+        if len(waits) < 2:
+            return 0.0
+        mean = np.mean(waits)
+        if mean < 1e-8:
+            return 0.0
+        return float(np.std(waits)) / mean
 
     def summary(self) -> dict:
         return {

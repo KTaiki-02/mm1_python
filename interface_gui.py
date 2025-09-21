@@ -8,10 +8,18 @@ from mm1_python.visualizer_batch import BatchVisualizer
 st.title("MM1 Batch Simulator")
 
 # パラメータ入力
-arrival_min = st.slider("Arrival Rate Min", 0.1, 3.0, 0.5, 0.1)
-arrival_max = st.slider("Arrival Rate Max", arrival_min, 3.0, 1.5, 0.1)
-arrival_step = st.slider("Arrival Rate Step", 0.1, 1.0, 0.2, 0.1)
-service_rate = st.slider("Service Rate", 0.5, 3.0, 1.5, 0.1)
+arrival_min = st.number_input(
+    "Arrival Rate Min", min_value=0.1, max_value=10.0, value=0.5, step=0.1
+)
+arrival_max = st.number_input(
+    "Arrival Rate Max", min_value=arrival_min, max_value=15.0, value=1.5, step=0.1
+)
+arrival_step = st.number_input(
+    "Arrival Rate Step", min_value=0.1, max_value=15.0, value=0.2, step=0.1
+)
+service_rate = st.number_input(
+    "Service Rate", min_value=0.1, max_value=15.0, value=1.5, step=0.1
+)
 max_customers = st.number_input(
     "Max Customers per Run", min_value=10, max_value=500, value=50, step=10
 )
