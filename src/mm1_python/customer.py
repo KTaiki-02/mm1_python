@@ -1,13 +1,6 @@
 from dataclasses import dataclass
 from typing import Optional
 
-from utils.logger_set import get_logger
-
-logger = get_logger(
-    debug=False,
-    filename=".log/sample.log",
-)
-
 
 @dataclass
 class Customer:

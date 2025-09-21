@@ -2,13 +2,6 @@ from dataclasses import dataclass
 from enum import Enum, auto
 from typing import Optional
 
-from utils.logger_set import get_logger
-
-logger = get_logger(
-    debug=False,
-    filename=".log/sample.log",
-)
-
 
 class EventType(Enum):
     """イベントの種類を定義"""
@@ -32,10 +25,3 @@ class Event:
             f"Event(time={self.time:.2f}, type={self.event_type.name}, "
             f"customer_id={self.customer_id})"
         )
-
-
-if __name__ == "__main__":
-    logger = get_logger(name="event", debug=True, filename=".log/event.log")
-    logger.info("this is event.py")
-    logger.debug("debug message")
-    
