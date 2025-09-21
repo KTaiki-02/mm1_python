@@ -1,10 +1,18 @@
 from dataclasses import dataclass
 from typing import Optional
 
+from utils.logger_set import get_logger
+
+logger = get_logger(
+    debug=False,
+    filename=".log/sample.log",
+)
+
 
 @dataclass
 class Customer:
     """顧客オブジェクト"""
+
     customer_id: int
     arrival_time: float
     service_start_time: Optional[float] = None
@@ -29,5 +37,7 @@ class Customer:
         return self.service_end_time - self.arrival_time
 
     def __repr__(self):
-        return (f"Customer(id={self.customer_id}, arrival={self.arrival_time:.2f}, "
-                f"start={self.service_start_time}, end={self.service_end_time})")
+        return (
+            f"Customer(id={self.customer_id}, arrival={self.arrival_time:.2f}, "
+            f"start={self.service_start_time}, end={self.service_end_time})"
+        )

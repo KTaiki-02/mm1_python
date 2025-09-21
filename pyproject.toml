@@ -7,10 +7,13 @@ authors = [
     { name = "K-Tiki", email = "k.taiki0228@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = [
-    "pytest>=8.4.2",
-]
+dependencies = []
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+]
