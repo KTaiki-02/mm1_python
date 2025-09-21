@@ -1,30 +1,34 @@
+import os
+
+import pandas as pd
+
 from mm1_python.batch_runner import run_batch
+from mm1_python.visualizer_batch import BatchVisualizer
 
 
 def main():
-    # log_dir = ".logs"
-    # os.makedirs(log_dir, exist_ok=True)
-
-    # sim = Simulator(arrival_rate=1.5, service_rate=1.0, max_customers=20)
-    # sim.run()
-
-    # # 統計出力
-    # print(sim.results())
-
-    # # ログ保存
-    # sim.logger.save_to_csv(os.path.join(log_dir, "log.csv"))
-    # sim.logger.save_to_json(os.path.join(log_dir, "log.json"))
-
-    # # 可視化
-    # Visualizer.plot_combined(sim.queue.length_history, sim.logger.get_log())
+    log_dir = ".log"
+    os.makedirs(log_dir, exist_ok=True)
 
     arrival_rates = [0.5, 0.8, 1.0, 1.2, 1.5]
-    df = run_batch(arrival_rates, service_rate=1.5, max_customers=50, runs_per_rate=3)
+    service_rates = [1.0, 1.2, 1.5]
+    all_results = []
 
-    print(df.groupby("arrival_rate")[["avg_wait", "avg_total", "utilization"]].mean())
+    for s_rate in service_rates:
+        df = run_batch(
+            arrival_rates, service_rate=s_rate, max_customers=50, runs_per_rate=3
+        )
+        all_results.append(df)
 
-    # 保存も可能
-    df.to_csv(".logs/batch_results.csv", index=False)
+    combined_df = pd.concat(all_results, ignore_index=True)
+
+    # 折れ線グラフ
+    BatchVisualizer.plot_metric_vs_arrival_rate(combined_df, metric="avg_wait")
+
+    # ヒートマップ
+    BatchVisualizer.plot_heatmap(combined_df, metric="utilization")
+
+    combined_df.to_csv(os.path.join(log_dir, "batch_results.csv"))
 
 
 if __name__ == "__main__":

@@ -1,3 +1,5 @@
+import os
+
 import pandas as pd
 
 from mm1_python.simulator import Simulator
@@ -28,5 +30,9 @@ def run_batch(
                 {"arrival_rate": arrival_rate, "service_rate": service_rate, "run": run}
             )
             results.append(summary)
+            log_dir = ".log/batch"
+            os.makedirs(log_dir, exist_ok=True)
 
+            filename = f"log_a{arrival_rate:.2f}_s{service_rate:.2f}_r{run}.json"
+            sim.logger.save_to_json(os.path.join(log_dir, filename))
     return pd.DataFrame(results)
